@@ -70,4 +70,49 @@
 ## Fixed
 - Eliminated manual IRSA setup
 - Eliminated EBS CSI Driver CrashLoopBackOff
-- Fixed PersistentVolume provisioning 
+- Fixed PersistentVolume provisioning
+
+
+# v1.2.0
+
+## Added
+
+- Enabled all five Amazon EKS control-plane logging types.
+- Configured CloudWatch log retention to 7 days.
+- Installed Amazon CloudWatch Observability add-on.
+- Configured CloudWatch Agent and Fluent Bit on EKS worker nodes.
+- Installed Prometheus using kube-prometheus-stack Helm chart.
+- Installed Grafana for Kubernetes metrics visualization.
+- Installed Argo CD for GitOps continuous delivery.
+- Connected Argo CD to the GitHub repository.
+- Created manual GitOps synchronization demonstration.
+- Created automated GitOps synchronization demonstration.
+- Added gitops/automated-demo/configmap.yaml.
+- Verified automated ConfigMap deployment and Argo CD resource tracking.
+
+## Validation
+
+- Verified CloudWatch control-plane log group and log streams.
+- Verified CloudWatch Agent and Fluent Bit DaemonSets.
+- Verified Prometheus and Grafana pods.
+- Verified Argo CD components.
+- Verified manual synchronization of Kubernetes resources.
+- Verified automated synchronization from GitHub commit 230fc10.
+- Verified ConfigMap deployment using kubectl.
+- Verified Argo CD application status: Synced and Healthy.
+
+## Known Limitations
+
+- WordPress is not application-ready because database integration was excluded.
+- WordPress HPA CPU metrics remain unavailable while its target pods are unready.
+- Siege testing against WordPress produced zero successful transactions.
+- Helm OCI chart was not independently scanned by Trivy.
+- CloudWatch IAM policy attachment and observability add-on installation were performed using AWS CLI.
+
+## Operational Notes
+
+- CloudWatch log retention configured for 7 days.
+- Prometheus retention configured for 7 days.
+- Grafana and Argo CD were accessed using Kubernetes port forwarding.
+- AWS infrastructure teardown is planned after documentation and GitHub updates.
+ 
